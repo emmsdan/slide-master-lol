@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Augmented Engineering Bootcamp - Extended</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #9e13c0;
+            --primary-light: #f5e6f8;
+            --text-main: #1a1a1a;
+            --text-muted: #666666;
+            --bg-white: #ffffff;
+            --bg-off: #fbfbfb;
+            --border: #eeeeee;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+            /* padding: 20px 20px; */
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+        }
+
+        .slide {
+            /* width: 1280px; */
+            width: 100vw;
+            /* height: 720px; */
+            height: 100vh;
+            background: var(--bg-white);
+            /* border-radius: 12px; */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 60px 80px;
+            border: 1px solid var(--border);
+        }
+
+        /* Branding Elements */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .slide-footer {
+            position: absolute;
+            bottom: 30px;
+            left: 80px;
+            right: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .page-tag {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 { font-weight: 800; }
+        h1 { font-size: 72px; line-height: 1.1; color: var(--text-main); margin-bottom: 20px; }
+        h1 span { color: var(--primary); }
+        
+        h2.slide-header { font-size: 48px; color: var(--primary); margin-bottom: 40px; display: flex; align-items: center; gap: 20px; }
+        h2.slide-header i { font-size: 32px; opacity: 0.8; }
+
+        h3 { font-size: 28px; margin-bottom: 20px; color: var(--text-main); border-left: 4px solid var(--primary); padding-left: 15px; }
+        
+        p { font-size: 20px; line-height: 1.6; color: var(--text-muted); margin-bottom: 20px; }
+        strong { color: var(--text-main); }
+
+        /* Layout Helpers */
+        .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; flex-grow: 1; align-items: start; }
+        .full-width { width: 100%; }
+        
+        .card {
+            background: var(--bg-off);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            height: 100%;
+        }
+
+        .definition-box {
+            background: var(--primary-light);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+        .definition-box h4 { color: var(--primary); margin-bottom: 10px; font-size: 18px; text-transform: uppercase; letter-spacing: 1px; }
+        .definition-box p { margin: 0; font-size: 18px; color: var(--text-main); font-weight: 500; }
+
+        .ai-workflow-box {
+            border: 2px dashed var(--primary);
+            border-radius: 16px;
+            padding: 25px;
+            background: #fdf6ff;
+        }
+        .ai-workflow-box h4 { color: var(--primary); display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+
+        code { font-family: 'JetBrains Mono', monospace; background: #eee; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+
+        ul { list-style: none; }
+        li { font-size: 18px; margin-bottom: 15px; display: flex; align-items: flex-start; gap: 12px; color: var(--text-muted); }
+        li i { color: var(--primary); margin-top: 5px; font-size: 16px; }
+
+        /* Icons */
+        .big-icon { font-size: 120px; color: var(--primary-light); position: absolute; right: 40px; top: 40px; opacity: 0.5; z-index: 0; }
+
+        /* Specific Components */
+        .structure-viz {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .viz-item {
+            background: var(--bg-white);
+            border: 1px solid var(--primary);
+            padding: 12px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TITLE SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: left;">
+            <p class="page-tag">Master Curriculum</p>
+            <h1>Web Fundamentals:<br><span>HTML & CSS Bootcamp</span></h1>
+            <p style="font-size: 24px; max-width: 800px;">A comprehensive 2 weeks bootcamp covering internet basics, semantic HTML, and professional CSS practices.</p>
+            <div style="margin-top: 40px; display: flex; gap: 40px;">
+                <div>
+                    <small style="text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);">Instructors</small>
+                    <p style="font-weight: 700; color: var(--primary); margin: 0;">Emmanuel Daniel <br /> Innocent Edosa</p>
+                </div>
+                <div>
+                    <small style="text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);">Duration</small>
+                    <p style="font-weight: 700; color: var(--primary); margin: 0;">16 Interactive sessions</p>
+                </div>
+                <div>
+                    <small style="text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);">Modules</small>
+                    <p style="font-weight: 700; color: var(--primary); margin: 0;">Foundations • HTML • CSS</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>© 2026 - The Women Techsters initiative</span>
+            <span>Intro Slide</span>
+        </div>
+    </div>
+
+    <!-- WEEK 1 OVERVIEW -->
+    <div class="slide">
+        <h2 class="slide-header">MODULE 1: Foundations — The Web & Developer Environment</h2>
+        <div class="content-grid">
+            <div>
+                <h3>Days 1-3: Internet & Basics</h3>
+                <p>Understanding how the web works, setting up your development environment, and learning about browsers and AI.</p>
+                <ul>
+                    <li><i class="fas fa-globe"></i> <strong>Day 1:</strong> How the Internet Works</li>
+                    <li><i class="fas fa-link"></i> <strong>Day 2:</strong> URLs, Hosting & Static vs Dynamic</li>
+                    <li><i class="fas fa-tools"></i> <strong>Day 3:</strong> VSCode, Network Tab & Browsers vs AI</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>What You'll Learn</h4>
+                <p>Client-server model, URL structure, web hosting basics, IDE setup, inspecting network requests, and responsible AI usage.</p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Module 1</span>
+            <span>Days 1-3</span>
+        </div>
+    </div>
+
+    <!-- MODULE 2 OVERVIEW -->
+    <div class="slide">
+        <h2 class="slide-header">MODULE 2: HTML — Structure & Semantics</h2>
+        <div class="content-grid">
+            <div>
+                <h3>Days 4-5: Building Web Pages</h3>
+                <p>Learning HTML fundamentals, semantic structure, forms, and accessibility best practices.</p>
+                <ul>
+                    <li><i class="fas fa-code"></i> <strong>Day 4:</strong> HTML Basics & Document Structure</li>
+                    <li><i class="fas fa-tag"></i> <strong>Day 5:</strong> Semantic HTML, Forms & Accessibility</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>What You'll Learn</h4>
+                <p>Elements and tags, semantic structure, forms, accessibility standards, and how browsers render HTML.</p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Module 2</span>
+            <span>Days 4-5</span>
+        </div>
+    </div>
+
+    <!-- MODULE 3 OVERVIEW -->
+    <div class="slide">
+        <h2 class="slide-header">MODULE 3: CSS — Styling & Layout</h2>
+        <div class="content-grid">
+            <div>
+                <h3>Days 6-8: Making It Beautiful</h3>
+                <p>Styling with CSS, understanding the box model, and creating responsive layouts.</p>
+                <ul>
+                    <li><i class="fas fa-palette"></i> <strong>Day 6:</strong> CSS Basics, Selectors & Colors</li>
+                    <li><i class="fas fa-square"></i> <strong>Day 7:</strong> Box Model, Units & Sizing</li>
+                    <li><i class="fas fa-th-large"></i> <strong>Day 8:</strong> Flexbox & Responsive Design</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>What You'll Learn</h4>
+                <p>CSS syntax, selectors, typography, box model, layout with Flexbox, media queries, and responsive design.</p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Module 3</span>
+            <span>Days 6-8</span>
+        </div>
+    </div>
+
+    <!-- DAY 1 - SLIDE 1: NETWORKING -->
+    <div class="slide">
+        <i class="fas fa-network-wired big-icon"></i>
+        <h2 class="slide-header">Day 1: How the Internet Works</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>The Internet</h4>
+                    <p>A global system of interconnected computer networks that transmit data by packet switching using standardized communication protocols.</p>
+                </div>
+                <h3>The Journey of a Request</h3>
+                <ul>
+                    <li><i class="fas fa-caret-right"></i> <strong>1. You type a URL:</strong> <code>www.google.com</code></li>
+                    <li><i class="fas fa-caret-right"></i> <strong>2. DNS Lookup:</strong> Converting domain to IP address.</li>
+                    <li><i class="fas fa-caret-right"></i> <strong>3. Server Request:</strong> Your computer connects to the remote server.</li>
+                    <li><i class="fas fa-caret-right"></i> <strong>4. Response:</strong> Server sends back data in packets.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>The Backbone of the Web</h4>
+                <div class="structure-viz">
+                    <div class="viz-item">Your Local Device (Client)</div>
+                    <div style="text-align:center"><i class="fas fa-arrow-down"></i></div>
+                    <div class="viz-item">ISP Gateway & Router</div>
+                    <div style="text-align:center"><i class="fas fa-arrow-down"></i></div>
+                    <div class="viz-item">Global Backbone (Fiber Optic Cables)</div>
+                    <div style="text-align:center"><i class="fas fa-arrow-down"></i></div>
+                    <div class="viz-item">Web Server (Hosting Provider)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 2 - SLIDE 1: URLs & HOSTING -->
+    <div class="slide">
+        <h2 class="slide-header">Day 2: Understanding URLs & Web Hosting</h2>
+        <div class="content-grid">
+            <div>
+                <h3>What is a URL?</h3>
+                <p style="background: #f5f5f5; padding: 15px; border-radius: 8px; font-family: 'JetBrains Mono';">
+                    https://www.example.com:8080/products/shoes?color=blue
+                </p>
+                <h3>URL Components</h3>
+                <ul>
+                    <li><i class="fas fa-lock"></i> <code>https://</code> Protocol (secure)</li>
+                    <li><i class="fas fa-globe"></i> <code>www.example.com</code> Domain</li>
+                    <li><i class="fas fa-plug"></i> <code>:8080</code> Port (optional)</li>
+                    <li><i class="fas fa-folder"></i> <code>/products/shoes</code> Path</li>
+                    <li><i class="fas fa-sliders-h"></i> <code>?color=blue</code> Query string</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Web Hosting</h3>
+                <p>A server that stores your website files and makes them accessible 24/7 on the internet.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Shared hosting (affordable)</li>
+                    <li><i class="fas fa-check"></i> VPS hosting (more control)</li>
+                    <li><i class="fas fa-check"></i> Cloud hosting (scalable)</li>
+                    <li><i class="fas fa-check"></i> Static site hosting (fast, simple)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">How do URLs work with hosting?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-link" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-server" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-globe" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 2 - SLIDE 2: STATIC VS DYNAMIC -->
+    <div class="slide">
+        <h2 class="slide-header">Day 2: Static vs Dynamic Websites</h2>
+        <div class="content-grid">
+            <div class="card">
+                <h3>Static Websites</h3>
+                <p>Content is fixed. Same page shown to every visitor.</p>
+                <ul>
+                    <li><i class="fas fa-file-alt"></i> Pure HTML, CSS</li>
+                    <li><i class="fas fa-bolt"></i> Very fast</li>
+                    <li><i class="fas fa-shield-alt"></i> Very secure</li>
+                    <li><i class="fas fa-dollar-sign"></i> Inexpensive to host</li>
+                    <li><i class="fas fa-info-circle"></i> Limited interactivity</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Dynamic Websites</h3>
+                <p>Content changes based on user actions and database.</p>
+                <ul>
+                    <li><i class="fas fa-database"></i> Uses databases + backend</li>
+                    <li><i class="fas fa-user"></i> Personalized per user</li>
+                    <li><i class="fas fa-arrow-right"></i> More interactive</li>
+                    <li><i class="fas fa-hourglass"></i> Slightly slower</li>
+                    <li><i class="fas fa-ban"></i> More complexity</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">When would you use each type?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-file-alt" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-database" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-check-circle" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 3 - SLIDE 1: VSCODE SETUP -->
+    <div class="slide">
+        <i class="fas fa-code big-icon"></i>
+        <h2 class="slide-header">Day 3: Setting Up Your Developer Environment</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>Visual Studio Code (VSCode)</h4>
+                    <p>A free, powerful code editor used by developers worldwide. Essential for web development.</p>
+                </div>
+                <h3>Getting Started</h3>
+                <ul>
+                    <li><i class="fas fa-download"></i> Download from code.visualstudio.com</li>
+                    <li><i class="fas fa-folder"></i> Create a project folder</li>
+                    <li><i class="fas fa-file"></i> Create index.html, style.css files</li>
+                    <li><i class="fas fa-play"></i> Use Live Server extension</li>
+                    <li><i class="fas fa-eye"></i> See changes instantly</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Essential VSCode Features</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Syntax highlighting</li>
+                    <li><i class="fas fa-check"></i> Auto-completion</li>
+                    <li><i class="fas fa-check"></i> Built-in terminal</li>
+                    <li><i class="fas fa-check"></i> Extensions marketplace</li>
+                    <li><i class="fas fa-check"></i> Git integration</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Ready to code?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-edit" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-check-circle" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 3 - SLIDE 2: NETWORK TAB -->
+    <div class="slide">
+        <h2 class="slide-header">Day 3: Browser DevTools & Network Tab</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>Browser Developer Tools</h4>
+                    <p>Built-in tools every browser provides for inspecting and debugging web pages.</p>
+                </div>
+                <h3>Opening DevTools</h3>
+                <ul>
+                    <li><i class="fas fa-keyboard"></i> <code>F12</code> or <code>Cmd+Option+I</code></li>
+                    <li><i class="fas fa-mouse"></i> Right-click → Inspect</li>
+                </ul>
+                <h3>Key Tabs</h3>
+                <ul>
+                    <li><i class="fas fa-code"></i> Elements - HTML structure</li>
+                    <li><i class="fas fa-paint-brush"></i> Styles - CSS rules</li>
+                    <li><i class="fas fa-network-wired"></i> Network - See requests</li>
+                    <li><i class="fas fa-terminal"></i> Console - Error messages</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Network Tab Deep Dive</h3>
+                <p>Shows every HTTP request your browser makes:</p>
+                <ul>
+                    <li><i class="fas fa-file"></i> Documents (HTML files)</li>
+                    <li><i class="fas fa-image"></i> Images</li>
+                    <li><i class="fas fa-paint-brush"></i> Stylesheets (CSS)</li>
+                    <li><i class="fas fa-code"></i> Scripts</li>
+                    <li><i class="fas fa-check"></i> Status codes (200, 404, etc.)</li>
+                    <li><i class="fas fa-clock"></i> Load times</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">What can DevTools do for you?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-inspection" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-network-wired" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-bug" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 3 - SLIDE 3: BROWSERS VS AI -->
+    <div class="slide">
+        <h2 class="slide-header">Day 3: Browsers vs AI in Web Development</h2>
+        <div class="content-grid">
+            <div>
+                <h3>Web Browsers</h3>
+                <p>Applications that read, render, and display HTML/CSS</p>
+                <ul>
+                    <li><i class="fas fa-chrome"></i> Chrome (most popular)</li>
+                    <li><i class="fas fa-firefox"></i> Firefox (developer-friendly)</li>
+                    <li><i class="fas fa-safari"></i> Safari (Apple devices)</li>
+                    <li><i class="fas fa-edge"></i> Edge (Windows)</li>
+                </ul>
+                <p style="margin-top: 15px; font-size: 14px; color: #999;">All parse HTML the same way, but rendering slightly differs</p>
+            </div>
+            <div class="card">
+                <h3>Browsers vs AI</h3>
+                <p><strong>Browsers:</strong> Execute & display code</p>
+                <p><strong>AI:</strong> Helps you write better code</p>
+                <div style="background: var(--primary-light); padding: 15px; border-radius: 8px; margin-top: 15px;">
+                    <p style="font-size: 14px; margin: 0;"><strong>Use AI for:</strong> Explanations, debugging, code generation, learning concepts</p>
+                    <p style="font-size: 14px; margin-top: 10px; margin-bottom: 0;"><strong>Understand yourself:</strong> Why the code works, what's happening</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Foundations Complete! Ready for HTML?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-globe" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-brain" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 4 - SLIDE 1: WHAT IS HTML -->
+    <div class="slide">
+        <i class="fas fa-code big-icon"></i>
+        <h2 class="slide-header">Day 4: Introduction to HTML</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>HTML</h4>
+                    <p>HyperText Markup Language. The foundation of all web pages. It provides structure and meaning to web content.</p>
+                </div>
+                <h3>Why HTML?</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Provides document structure</li>
+                    <li><i class="fas fa-check"></i> Makes content accessible</li>
+                    <li><i class="fas fa-check"></i> Semantic meaning for search engines</li>
+                    <li><i class="fas fa-check"></i> Foundation for CSS & JavaScript</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>HTML Tags</h3>
+                <p>HTML uses tags to tell browsers how to display content.</p>
+                <p style="background: #f5f5f5; padding: 15px; border-radius: 8px; font-family: 'JetBrains Mono'; font-size: 14px; margin-top: 10px;">
+                    <code>&lt;tagname&gt;</code>Content<code>&lt;/tagname&gt;</code>
+                </p>
+                <ul style="margin-top: 10px; font-size: 14px;">
+                    <li><i class="fas fa-caret-right"></i> Opening tag: <code>&lt;p&gt;</code></li>
+                    <li><i class="fas fa-caret-right"></i> Content: Paragraph text</li>
+                    <li><i class="fas fa-caret-right"></i> Closing tag: <code>&lt;/p&gt;</code></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Tags & Attributes</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-tag" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-cog" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 4 - SLIDE 2: SEMANTIC HTML -->
+    <div class="slide">
+        <h2 class="slide-header">Day 4: Document Structure & Page Layout</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>Document Structure</h4>
+                    <p>Every HTML document needs consistent structure with head and body sections.</p>
+                </div>
+                <h3>Basic HTML Template</h3>
+                <ul>
+                    <li><i class="fas fa-code"></i> <code>&lt;!DOCTYPE html&gt;</code></li>
+                    <li><i class="fas fa-code"></i> <code>&lt;html&gt;</code> root element</li>
+                    <li><i class="fas fa-code"></i> <code>&lt;head&gt;</code> metadata</li>
+                    <li><i class="fas fa-code"></i> <code>&lt;body&gt;</code> visible content</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Meta Tags in Head</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> <code>&lt;title&gt;</code> - Browser tab</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;meta charset&gt;</code> - Encoding</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;meta viewport&gt;</code> - Mobile</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;link&gt;</code> - CSS files</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Why structure matters?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-sitemap" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-layer-group" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-check-circle" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 5 - SLIDE 1: SEMANTIC HTML -->
+    <div class="slide">
+        <h2 class="slide-header">Day 5: Semantic HTML & Accessibility</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>Semantic HTML</h4>
+                    <p>Using HTML elements that clearly describe their meaning to both browsers and developers.</p>
+                </div>
+                <h3>Semantic Elements</h3>
+                <ul>
+                    <li><i class="fas fa-tag"></i> <code>&lt;header&gt;</code> - Page/section headers</li>
+                    <li><i class="fas fa-tag"></i> <code>&lt;nav&gt;</code> - Navigation</li>
+                    <li><i class="fas fa-tag"></i> <code>&lt;article&gt;</code> - Self-contained</li>
+                    <li><i class="fas fa-tag"></i> <code>&lt;section&gt;</code> - Thematic grouping</li>
+                    <li><i class="fas fa-tag"></i> <code>&lt;footer&gt;</code> - Footers</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Why Semantic HTML?</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Accessibility for screen readers</li>
+                    <li><i class="fas fa-check"></i> Better SEO (search engines)</li>
+                    <li><i class="fas fa-check"></i> Cleaner, maintainable code</li>
+                    <li><i class="fas fa-check"></i> Semantic meaning for machines</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Semantic or Generic tags?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-tag" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-universal-access" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-check-double" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 5 - SLIDE 2: FORMS -->
+    <div class="slide">
+        <h2 class="slide-header">Day 5: HTML Forms & User Input</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>HTML Forms</h4>
+                    <p>Interactive elements that collect user input and send data to a server.</p>
+                </div>
+                <h3>Form Elements</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> <code>&lt;form&gt;</code> Container</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;label&gt;</code> Labels</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;input&gt;</code> Text fields</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;textarea&gt;</code> Multi-line</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;button&gt;</code> Actions</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Input Types</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> <code>type="email"</code></li>
+                    <li><i class="fas fa-mobile-alt"></i> <code>type="tel"</code></li>
+                    <li><i class="fas fa-calendar"></i> <code>type="date"</code></li>
+                    <li><i class="fas fa-lock"></i> <code>type="password"</code></li>
+                    <li><i class="fas fa-check"></i> <code>type="checkbox"</code></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Building interactive forms</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-check-square" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-input-numeric" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-arrow-right" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULE 3 BEGINS -->
+    <!-- DAY 6 - SLIDE 1: CSS BASICS -->
+    <div class="slide">
+        <i class="fas fa-palette big-icon"></i>
+        <h2 class="slide-header">Day 6: CSS Basics & Styling</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>CSS - Cascading Style Sheets</h4>
+                    <p>The language used to style HTML elements. Separates content from presentation.</p>
+                </div>
+                <h3>Three Ways to Write CSS</h3>
+                <ul>
+                    <li><i class="fas fa-1"></i> <strong>Inline:</strong> <code>style=""</code> attribute</li>
+                    <li><i class="fas fa-2"></i> <strong>Internal:</strong> <code>&lt;style&gt;</code> tag</li>
+                    <li><i class="fas fa-3"></i> <strong>External:</strong> <code>&lt;link&gt;</code> file</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>CSS Selectors</h3>
+                <ul>
+                    <li><i class="fas fa-code"></i> Element: <code>p { }</code></li>
+                    <li><i class="fas fa-code"></i> Class: <code>.button { }</code></li>
+                    <li><i class="fas fa-code"></i> ID: <code>#header { }</code></li>
+                    <li><i class="fas fa-code"></i> Attribute: <code>[type="submit"]</code></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Which selector to use?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-palette" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-hashtag" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-filter" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 6 - SLIDE 2: COLORS & TYPOGRAPHY -->
+    <div class="slide">
+        <h2 class="slide-header">Day 6: Colors, Typography & Text</h2>
+        <div class="content-grid">
+            <div>
+                <h3>Colors</h3>
+                <p>Three main ways to specify colors:</p>
+                <ul>
+                    <li><i class="fas fa-paint-brush"></i> <code>color: red;</code> - Named</li>
+                    <li><i class="fas fa-paint-brush"></i> <code>#FF0000</code> - Hex</li>
+                    <li><i class="fas fa-paint-brush"></i> <code>rgb(255,0,0)</code> - RGB</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Typography Properties</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> <code>font-family</code> - Font choice</li>
+                    <li><i class="fas fa-check"></i> <code>font-size</code> - Size (px, em, rem)</li>
+                    <li><i class="fas fa-check"></i> <code>font-weight</code> - Bold/light</li>
+                    <li><i class="fas fa-check"></i> <code>line-height</code> - Spacing</li>
+                    <li><i class="fas fa-check"></i> <code>color</code> - Text color</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Styling Text & Color</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-palette" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-font" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-text-height" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 7 - SLIDE 1: BOX MODEL -->
+    <div class="slide">
+        <i class="fas fa-square big-icon"></i>
+        <h2 class="slide-header">Day 7: The Box Model & Spacing</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>The CSS Box Model</h4>
+                    <p>Every HTML element is a box with content, padding, border, and margin.</p>
+                </div>
+                <ul>
+                    <li><i class="fas fa-code"></i> <code>content</code> - Element itself</li>
+                    <li><i class="fas fa-code"></i> <code>padding</code> - Inside space</li>
+                    <li><i class="fas fa-code"></i> <code>border</code> - Edge line</li>
+                    <li><i class="fas fa-code"></i> <code>margin</code> - Outside space</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Units in CSS</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> <code>px</code> (pixels) - Fixed</li>
+                    <li><i class="fas fa-check"></i> <code>em</code> - Relative to font-size</li>
+                    <li><i class="fas fa-check"></i> <code>rem</code> - From root font-size</li>
+                    <li><i class="fas fa-check"></i> <code>%</code> - Percentage</li>
+                    <li><i class="fas fa-check"></i> <code>vh/vw</code> - Viewport</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Padding vs Margin?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-square" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-arrows-alt" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-check" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 7 - SLIDE 2: SIZING & DISPLAY -->
+    <div class="slide">
+        <h2 class="slide-header">Day 7: Element Sizing & Display Types</h2>
+        <div class="content-grid">
+            <div>
+                <h3>Width & Height</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> <code>width</code> - Element width</li>
+                    <li><i class="fas fa-check"></i> <code>height</code> - Element height</li>
+                    <li><i class="fas fa-check"></i> <code>max-width</code> - Maximum size</li>
+                    <li><i class="fas fa-check"></i> <code>min-width</code> - Minimum size</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Display Property</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> <code>block</code> - Full width</li>
+                    <li><i class="fas fa-check"></i> <code>inline</code> - Inline flow</li>
+                    <li><i class="fas fa-check"></i> <code>inline-block</code> - Hybrid</li>
+                    <li><i class="fas fa-check"></i> <code>none</code> - Hidden</li>
+                    <li><i class="fas fa-check"></i> <code>flex</code> - Flexible layout</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Using Display & Sizing</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-expand" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-cube" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-check-circle" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 8 - SLIDE 1: FLEXBOX -->
+    <div class="slide">
+        <i class="fas fa-th-large big-icon"></i>
+        <h2 class="slide-header">Day 8: Flexbox Layout System</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>Flexbox</h4>
+                    <p>A one-dimensional layout method for arranging items in rows or columns.</p>
+                </div>
+                <h3>Getting Started</h3>
+                <ul>
+                    <li><i class="fas fa-code"></i> <code>display: flex;</code> on parent</li>
+                    <li><i class="fas fa-code"></i> <code>flex-direction</code> - row/column</li>
+                    <li><i class="fas fa-code"></i> <code>justify-content</code> - Horizontal</li>
+                    <li><i class="fas fa-code"></i> <code>align-items</code> - Vertical</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Common Properties</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> <code>flex-wrap</code> - Wrap items</li>
+                    <li><i class="fas fa-check"></i> <code>flex: 1</code> - Grow equally</li>
+                    <li><i class="fas fa-check"></i> <code>gap</code> - Space between</li>
+                    <li><i class="fas fa-check"></i> <code>align-self</code> - Individual</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Flexbox layout</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-columns" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-th-large" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-check-circle" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 8 - SLIDE 2: RESPONSIVE DESIGN -->
+    <div class="slide">
+        <h2 class="slide-header">Day 8: Media Queries & Responsive Design</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>Responsive Design</h4>
+                    <p>Building websites that look good on all devices: mobile, tablet, and desktop.</p>
+                </div>
+                <h3>Mobile-First Approach</h3>
+                <ul>
+                    <li><i class="fas fa-mobile-alt"></i> Start with mobile layout</li>
+                    <li><i class="fas fa-css3"></i> Add CSS for larger screens</li>
+                    <li><i class="fas fa-tablet-alt"></i> Test on different sizes</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Common Breakpoints</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Mobile: 320px - 480px</li>
+                    <li><i class="fas fa-check"></i> Tablet: 481px - 768px</li>
+                    <li><i class="fas fa-check"></i> Desktop: 769px+</li>
+                </ul>
+                <p style="margin-top: 15px; font-size: 14px;">Use <code>@media (min-width: 768px) { }</code></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Mobile-first design</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-mobile-alt" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-tablet-alt" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-desktop" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLOSING SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <i class="fas fa-trophy" style="font-size: 120px; color: var(--primary); margin-bottom: 30px;"></i>
+            <h2 style="font-size: 56px; color: var(--primary); margin-bottom: 20px;">Bootcamp Complete!</h2>
+            <p style="font-size: 24px; margin-bottom: 40px;">You've mastered HTML & CSS fundamentals</p>
+            <div style="margin-top: 60px; display: flex; justify-content: center; gap: 40px;">
+                <div style="text-align: center;">
+                    <p style="font-weight: 700; color: var(--primary); font-size: 28px;">3</p>
+                    <p>Modules</p>
+                </div>
+                <div style="text-align: center;">
+                    <p style="font-weight: 700; color: var(--primary); font-size: 28px;">8</p>
+                    <p>Days</p>
+                </div>
+                <div style="text-align: center;">
+                    <p style="font-weight: 700; color: var(--primary); font-size: 28px;">∞</p>
+                    <p>Possibilities</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>© 2026 - The Women Techsters initiative</span>
+            <span>Closing Slide</span>
+        </div>
+    </div>
+    <div class="slide">
+        <i class="fas fa-code big-icon"></i>
+        <h2 class="slide-header">Day 2: HTML Elements & Structure</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>HTML Elements</h4>
+                    <p>Building blocks of web pages. Each element tells the browser what type of content it contains through opening and closing tags.</p>
+                </div>
+                <h3>Common Elements</h3>
+                <ul>
+                    <li><i class="fas fa-heading"></i> <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> - Headings</li>
+                    <li><i class="fas fa-paragraph"></i> <code>&lt;p&gt;</code> - Paragraphs</li>
+                    <li><i class="fas fa-list"></i> <code>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</code> - Lists</li>
+                    <li><i class="fas fa-link"></i> <code>&lt;a&gt;</code> - Links</li>
+                    <li><i class="fas fa-image"></i> <code>&lt;img&gt;</code> - Images</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Element Anatomy</h4>
+                <p style="background: #f5f5f5; padding: 15px; border-radius: 8px; font-family: 'JetBrains Mono'; font-size: 14px;">
+                    &lt;p class="intro"&gt;Hello World&lt;/p&gt;
+                </p>
+                <ul style="font-size: 16px;">
+                    <li><i class="fas fa-caret-right"></i> <code>&lt;p&gt;</code> - Opening tag</li>
+                    <li><i class="fas fa-caret-right"></i> <code>class="intro"</code> - Attribute</li>
+                    <li><i class="fas fa-caret-right"></i> <code>Hello World</code> - Content</li>
+                    <li><i class="fas fa-caret-right"></i> <code>&lt;/p&gt;</code> - Closing tag</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">What HTML elements should you use?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-tag" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-layer-group" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 2 - SLIDE 2: SEMANTIC HTML -->
+    <div class="slide">
+        <h2 class="slide-header">Day 2: Semantic HTML & Document Structure</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>Semantic HTML</h4>
+                    <p>Using HTML elements that clearly describe their meaning to both the browser and developers.</p>
+                </div>
+                <h3>Semantic Structure Elements</h3>
+                <ul>
+                    <li><i class="fas fa-tag"></i> <code>&lt;header&gt;</code> - Page or section headers</li>
+                    <li><i class="fas fa-tag"></i> <code>&lt;nav&gt;</code> - Navigation links</li>
+                    <li><i class="fas fa-tag"></i> <code>&lt;main&gt;</code> - Main content area</li>
+                    <li><i class="fas fa-tag"></i> <code>&lt;article&gt;</code> - Self-contained content</li>
+                    <li><i class="fas fa-tag"></i> <code>&lt;section&gt;</code> - Thematic grouping</li>
+                    <li><i class="fas fa-tag"></i> <code>&lt;footer&gt;</code> - Page footers</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Page Structure Example</h4>
+                <div class="structure-viz">
+                    <div class="viz-item">&lt;html&gt;</div>
+                    <div class="viz-item" style="margin-left:20px">&lt;head&gt;</div>
+                    <div class="viz-item" style="margin-left:40px">&lt;title&gt;Page Title&lt;/title&gt;</div>
+                    <div class="viz-item" style="margin-left:20px">&lt;body&gt;</div>
+                    <div class="viz-item" style="margin-left:40px">&lt;header&gt;&lt;/header&gt;</div>
+                    <div class="viz-item" style="margin-left:40px">&lt;main&gt;&lt;/main&gt;</div>
+                    <div class="viz-item" style="margin-left:40px">&lt;footer&gt;&lt;/footer&gt;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Why use semantic elements?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-tag" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-layer-group" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 3 - SLIDE 1: FORMS -->
+    <div class="slide">
+        <i class="fas fa-check-square big-icon"></i>
+        <h2 class="slide-header">Day 3: HTML Forms & Input Types</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>HTML Forms</h4>
+                    <p>Interactive elements that collect user input and send it to a server for processing.</p>
+                </div>
+                <h3>Form Elements</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> <code>&lt;form&gt;</code> - Container for inputs</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;label&gt;</code> - Text description for input</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;input&gt;</code> - Single-line text field</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;textarea&gt;</code> - Multi-line text field</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;button&gt;</code> - Clickable button</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Input Types</h3>
+                <ul style="font-size: 16px;">
+                    <li><i class="fas fa-envelope"></i> <code>type="email"</code></li>
+                    <li><i class="fas fa-mobile-alt"></i> <code>type="tel"</code></li>
+                    <li><i class="fas fa-calendar"></i> <code>type="date"</code></li>
+                    <li><i class="fas fa-lock"></i> <code>type="password"</code></li>
+                    <li><i class="fas fa-check"></i> <code>type="checkbox"</code></li>
+                    <li><i class="fas fa-dot-circle"></i> <code>type="radio"</code></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">How do forms work?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-check-square" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-share" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-database" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 3 - SLIDE 2: ACCESSIBILITY -->
+    <div class="slide">
+        <h2 class="slide-header">Day 3: Accessibility Essentials (a11y)</h2>
+        <div class="content-grid">
+            <div class="card">
+                <h3>What is Accessibility?</h3>
+                <p>Building websites usable by everyone, including people with disabilities, using assistive technologies like screen readers.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> <strong>Semantic HTML:</strong> Proper element usage</li>
+                    <li><i class="fas fa-check"></i> <strong>Alt Text:</strong> Descriptions for images</li>
+                    <li><i class="fas fa-check"></i> <strong>Labels:</strong> Connected to form inputs</li>
+                    <li><i class="fas fa-check"></i> <strong>Color Contrast:</strong> Readable text</li>
+                </ul>
+            </div>
+            <div>
+                <div class="definition-box">
+                    <h4>Best Practices</h4>
+                    <p>Always provide descriptive alt text for images, use meaningful link text (not "Click here"), ensure keyboard navigation works.</p>
+                </div>
+                <p style="margin-top: 15px;"><code>&lt;img src="cat.jpg" alt="A tabby cat sleeping on a keyboard"&gt;</code></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Why is accessibility important?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-wheelchair" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-universal-access" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-hand-holding-heart" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 4 - SLIDE 1: META TAGS -->
+    <div class="slide">
+        <i class="fas fa-file-code big-icon"></i>
+        <h2 class="slide-header">Day 4: head Element & Metadata</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>The &lt;head&gt; Element</h4>
+                    <p>Contains metadata about the HTML document that isn't directly displayed but is essential for browsers and search engines.</p>
+                </div>
+                <h3>Essential Meta Tags</h3>
+                <ul>
+                    <li><i class="fas fa-code"></i> <code>&lt;meta charset="UTF-8"&gt;</code></li>
+                    <li><i class="fas fa-code"></i> <code>&lt;meta name="viewport"&gt;</code></li>
+                    <li><i class="fas fa-code"></i> <code>&lt;title&gt;</code> - Browser tab title</li>
+                    <li><i class="fas fa-code"></i> <code>&lt;meta name="description"&gt;</code></li>
+                    <li><i class="fas fa-code"></i> <code>&lt;link rel="stylesheet"&gt;</code></li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Viewport Meta Tag</h3>
+                <p style="background: #f5f5f5; padding: 15px; border-radius: 8px; font-family: 'JetBrains Mono'; font-size: 13px;">
+                    &lt;meta name="viewport" <br/>content="width=device-width, initial-scale=1.0"&gt;
+                </p>
+                <p style="margin-top: 15px; font-size: 16px;">Makes your site responsive on mobile devices!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">What makes a proper HTML document?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-file" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-check-circle" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 4 - SLIDE 2: BEST PRACTICES -->
+    <div class="slide">
+        <h2 class="slide-header">Day 4: Professional HTML Practices</h2>
+        <div class="content-grid">
+            <div class="card">
+                <h3>HTML Best Practices</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Use lowercase tag names</li>
+                    <li><i class="fas fa-check"></i> Close all tags properly</li>
+                    <li><i class="fas fa-check"></i> Use logical element nesting</li>
+                    <li><i class="fas fa-check"></i> Use descriptive IDs and classes</li>
+                    <li><i class="fas fa-check"></i> Keep HTML clean and readable</li>
+                    <li><i class="fas fa-check"></i> Validate your HTML</li>
+                </ul>
+            </div>
+            <div>
+                <div class="definition-box">
+                    <h4>HTML Validation</h4>
+                    <p>Check your HTML at <code>validator.w3.org</code> to ensure it follows web standards and is error-free.</p>
+                </div>
+                <h3>Lab Assignment</h3>
+                <p><strong>Personal Portfolio Page:</strong></p>
+                <ul style="font-size: 16px;">
+                    <li><i class="fas fa-check"></i> Semantic structure throughout</li>
+                    <li><i class="fas fa-check"></i> Accessible contact form</li>
+                    <li><i class="fas fa-check"></i> Proper meta tags</li>
+                    <li><i class="fas fa-check"></i> Validated HTML</li>
+                </ul>
+            </div>
+        </div>
+    </div>    <div class="slide">
+        <i class="fas fa-square big-icon"></i>
+        <h2 class="slide-header">Day 3: The CSS Box Model</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>The Box Model</h4>
+                    <p>Every element on a webpage is a rectangular box. CSS controls the size, spacing, and borders of these boxes.</p>
+                </div>
+                <h3>Anatomy of a Box</h3>
+                <ul>
+                    <li><i class="fas fa-expand-arrows-alt"></i> <strong>Content:</strong> Text or images.</li>
+                    <li><i class="fas fa-compress"></i> <strong>Padding:</strong> Space inside the border.</li>
+                    <li><i class="fas fa-border-all"></i> <strong>Border:</strong> The edge of the box.</li>
+                    <li><i class="fas fa-external-link-alt"></i> <strong>Margin:</strong> Space outside the border.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Visualizing Spacing</h4>
+                <div style="border: 2px solid var(--primary); padding: 40px; position: relative; text-align: center; background: #fff;">
+                    Margin
+                    <div style="border: 2px dashed var(--primary); padding: 30px; background: var(--primary-light);">
+                        Border
+                        <div style="border: 1px solid var(--primary); padding: 20px; background: #fff;">
+                            Padding
+                            <div style="background: var(--primary); color: #fff; padding: 10px;">Content</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 3 - SLIDE 2: SELECTORS -->
+    <div class="slide">
+        <h2 class="slide-header">Day 3: Specificity & Variables</h2>
+        <div class="content-grid">
+            <div>
+                <h3>Specificity Hierarchy</h3>
+                <p>The rules the browser follows to decide which CSS property takes precedence.</p>
+                <div class="structure-viz">
+                    <div class="viz-item">Inline Style (Highest)</div>
+                    <div class="viz-item">ID Selectors (#hero)</div>
+                    <div class="viz-item">Class/Attribute (.card)</div>
+                    <div class="viz-item">Tag Selectors (p, div)</div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>CSS Variables</h3>
+                <p>Enabling consistent design through reusable tokens.</p>
+                <p><code>:root { --main: #9e13c0; }</code></p>
+                <p><code>p { color: var(--main); }</code></p>
+                <p>Makes theme changes instantaneous across the entire application.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;"> What are your thoughts?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-terminal" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-robot" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+    <!-- DAY 3 - SLIDE 3: AI DESIGN -->
+    <div class="slide">
+        <h2 class="slide-header">Day 3: Design Generation</h2>
+        <div class="content-grid">
+            <div class="ai-workflow-box">
+                <h4><i class="fas fa-palette"></i> Color System Prompt</h4>
+                <p>"Generate a modern UI color palette for a healthcare dashboard. Provide the colors as CSS custom properties in a :root block."</p>
+            </div>
+            <div class="card">
+                <h3>Lab Assignment</h3>
+                <p>Transform your Bio Page:</p>
+                <ul>
+                    <li><i class="fas fa-paint-brush"></i> Implement a custom color scheme using variables.</li>
+                    <li><i class="fas fa-paint-brush"></i> Apply <code>box-sizing: border-box</code> globally.</li>
+                    <li><i class="fas fa-paint-brush"></i> Create a "Project Card" using the box model principles.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;"> What are your thoughts?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-terminal" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-robot" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 4 - SLIDE 1: FLEXBOX -->
+    <div class="slide">
+        <i class="fas fa-layer-group big-icon"></i>
+        <h2 class="slide-header">Day 4: Layout & Flexbox</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>Flexbox</h4>
+                    <p>A one-dimensional layout method for arranging items in rows or columns. It provides space distribution and alignment capabilities.</p>
+                </div>
+                <h3>Key Concepts</h3>
+                <ul>
+                    <li><i class="fas fa-arrows-alt-h"></i> <strong>Main Axis:</strong> Usually horizontal.</li>
+                    <li><i class="fas fa-arrows-alt-v"></i> <strong>Cross Axis:</strong> Usually vertical.</li>
+                    <li><i class="fas fa-align-center"></i> <strong>justify-content:</strong> Main axis alignment.</li>
+                    <li><i class="fas fa-align-justify"></i> <strong>align-items:</strong> Cross axis alignment.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Flexbox Structure</h4>
+                <div style="display: flex; gap: 10px; padding: 20px; background: var(--primary-light); border-radius: 8px;">
+                    <div style="flex: 1; background: var(--primary); height: 100px; border-radius: 4px;"></div>
+                    <div style="flex: 1; background: var(--primary); height: 100px; border-radius: 4px;"></div>
+                    <div style="flex: 1; background: var(--primary); height: 100px; border-radius: 4px;"></div>
+                </div>
+                <p style="margin-top: 15px; font-size: 14px;"><code>display: flex; justify-content: space-between;</code></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 4 - SLIDE 2: RESPONSIVE -->
+    <div class="slide">
+        <h2 class="slide-header">Day 4: Fluid Design</h2>
+        <div class="content-grid">
+            <div class="card">
+                <h3>Media Queries</h3>
+                <p>Conditional CSS that applies only when certain screen criteria are met.</p>
+                <p><code>@media (max-width: 768px) { ... }</code></p>
+                <p>Used to change layouts for mobile vs tablet vs desktop.</p>
+            </div>
+            <div>
+                <div class="definition-box">
+                    <h4>Mobile-First Strategy</h4>
+                    <p>Building the mobile layout as the default and adding complexity for larger screens. This results in faster, more efficient code.</p>
+                </div>
+                <ul>
+                    <li><i class="fas fa-mobile"></i> Start with 1 column.</li>
+                    <li><i class="fas fa-desktop"></i> Layer on columns for desktop.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;"> What are your thoughts?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-terminal" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-robot" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+    <!-- DAY 4 - SLIDE 3: AI REFACTORING -->
+    <div class="slide">
+        <h2 class="slide-header">Day 4: Layout Refactoring</h2>
+        <div class="content-grid">
+            <div class="ai-workflow-box">
+                <h4><i class="fas fa-sync-alt"></i> Layout Migration Prompt</h4>
+                <p>"I have a desktop layout with 3 cards in a row. How do I make them stack vertically on mobile using only Flexbox? Provide the responsive CSS."</p>
+            </div>
+            <div class="card">
+                <h3>The Final Week 1 Lab</h3>
+                <p><strong>Responsive Pricing Table:</strong></p>
+                <ul>
+                    <li><i class="fas fa-check"></i> 3 plans: Basic, Pro, Enterprise.</li>
+                    <li><i class="fas fa-check"></i> <strong>Desktop:</strong> Side-by-side.</li>
+                    <li><i class="fas fa-check"></i> <strong>Mobile:</strong> Stacked vertically.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;"> What are your thoughts?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-terminal" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-robot" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+    <!-- INTERMISSION: WEEK 2 -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <p class="page-tag" style="display:inline-block">Module 2</p>
+            <h1 style="font-size: 100px;">HTML:<br><span>Structure & Semantics</span></h1>
+            <p style="font-size: 32px;">Days 4-5: Building meaningful web content</p>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Ready to build web pages?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-tag" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-layer-group" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 4 - SLIDE 1: HTML ROLE -->
+    <div class="slide">
+        <i class="fas fa-code big-icon"></i>
+        <h2 class="slide-header">Day 4: What is HTML?</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>HTML = HyperText Markup Language</h4>
+                    <p>The standard markup language for creating web pages. It provides structure and meaning to content.</p>
+                </div>
+                <h3>HTML's Three Jobs</h3>
+                <ul>
+                    <li><i class="fas fa-cube"></i> <strong>Structure:</strong> Organizes content</li>
+                    <li><i class="fas fa-tag"></i> <strong>Semantics:</strong> Describes what content means</li>
+                    <li><i class="fas fa-link"></i> <strong>Connectivity:</strong> Links documents together</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>How Browsers Read HTML</h4>
+                <p>1. Download the HTML file</p>
+                <p>2. Parse tags from top to bottom</p>
+                <p>3. Build a visual representation</p>
+                <p>4. Display on screen</p>
+                <p style="margin-top: 15px; font-size: 14px; color: #999;">The browser is a translator!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Why does HTML matter?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-browser" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-book" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 4 - SLIDE 2: HTML STRUCTURE -->
+    <div class="slide">
+        <h2 class="slide-header">Day 4: HTML Document Structure</h2>
+        <div class="content-grid">
+            <div>
+                <h3>The Template</h3>
+                <p style="background: #f5f5f5; padding: 15px; border-radius: 8px; font-family: 'JetBrains Mono'; font-size: 13px; line-height: 1.8;">
+                    &lt;!DOCTYPE html&gt;<br/>
+                    &lt;html&gt;<br/>
+                    &nbsp;&nbsp;&lt;head&gt;<br/>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Page Title&lt;/title&gt;<br/>
+                    &nbsp;&nbsp;&lt;/head&gt;<br/>
+                    &nbsp;&nbsp;&lt;body&gt;<br/>
+                    &nbsp;&nbsp;&nbsp;&nbsp;Content here<br/>
+                    &nbsp;&nbsp;&lt;/body&gt;<br/>
+                    &lt;/html&gt;
+                </p>
+            </div>
+            <div class="card">
+                <h3>Understanding Each Part</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> <code>&lt;!DOCTYPE&gt;</code> - Declares HTML version</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;html&gt;</code> - Root element</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;head&gt;</code> - Metadata (invisible)</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;title&gt;</code> - Browser tab text</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;body&gt;</code> - Visible content</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">What goes in head vs body?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-head-side-virus" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-book-open" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-check-circle" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 4 - SLIDE 3: CORE ELEMENTS -->
+    <div class="slide">
+        <h2 class="slide-header">Day 4: Essential HTML Elements</h2>
+        <div class="content-grid">
+            <div class="card">
+                <h3>Text Elements</h3>
+                <ul>
+                    <li><i class="fas fa-heading"></i> <code>&lt;h1&gt; to &lt;h6&gt;</code> Headings</li>
+                    <li><i class="fas fa-paragraph"></i> <code>&lt;p&gt;</code> Paragraphs</li>
+                    <li><i class="fas fa-link"></i> <code>&lt;a href&gt;</code> Links</li>
+                    <li><i class="fas fa-align-left"></i> <code>&lt;strong&gt;</code> Bold text</li>
+                    <li><i class="fas fa-italic"></i> <code>&lt;em&gt;</code> Italic text</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Content Elements</h3>
+                <ul>
+                    <li><i class="fas fa-image"></i> <code>&lt;img src&gt;</code> Images</li>
+                    <li><i class="fas fa-list"></i> <code>&lt;ul&gt;, &lt;li&gt;</code> Lists</li>
+                    <li><i class="fas fa-heading"></i> <code>&lt;hr&gt;</code> Horizontal line</li>
+                    <li><i class="fas fa-quote-left"></i> <code>&lt;blockquote&gt;</code> Quote</li>
+                    <li><i class="fas fa-code"></i> <code>&lt;code&gt;</code> Code snippet</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Which elements should you use?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-tag" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-layer-group" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-check" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 5 - SLIDE 1: SEMANTIC HTML -->
+    <div class="slide">
+        <i class="fas fa-tags big-icon"></i>
+        <h2 class="slide-header">Day 5: Semantic HTML</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>Semantic HTML</h4>
+                    <p>Using elements that clearly describe their meaning. Both developers and browsers understand what content is.</p>
+                </div>
+                <h3>Semantic Elements</h3>
+                <ul>
+                    <li><i class="fas fa-copyright"></i> <code>&lt;header&gt;</code> Page header</li>
+                    <li><i class="fas fa-map"></i> <code>&lt;nav&gt;</code> Navigation</li>
+                    <li><i class="fas fa-book"></i> <code>&lt;main&gt;</code> Main content</li>
+                    <li><i class="fas fa-newspaper"></i> <code>&lt;article&gt;</code> Article</li>
+                    <li><i class="fas fa-th"></i> <code>&lt;section&gt;</code> Section</li>
+                    <li><i class="fas fa-arrow-right"></i> <code>&lt;footer&gt;</code> Page footer</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Why Semantic HTML?</h4>
+                <ul>
+                    <li><i class="fas fa-check"></i> Search engines understand content</li>
+                    <li><i class="fas fa-check"></i> Screen readers work better</li>
+                    <li><i class="fas fa-check"></i> Easier to maintain code</li>
+                    <li><i class="fas fa-check"></i> Better accessibility</li>
+                    <li><i class="fas fa-check"></i> Professional practice</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">How does semantic HTML help?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-universal-access" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-search" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 5 - SLIDE 2: FORMS & ACCESSIBILITY -->
+    <div class="slide">
+        <h2 class="slide-header">Day 5: Forms & Basic Accessibility</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>HTML Forms</h4>
+                    <p>Collect user input and send it to servers. Essential for interaction.</p>
+                </div>
+                <h3>Form Elements</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> <code>&lt;form&gt;</code> Container</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;label&gt;</code> Input label</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;input&gt;</code> Text field</li>
+                    <li><i class="fas fa-check"></i> <code>&lt;button&gt;</code> Submit button</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Accessibility Basics</h3>
+                <p><strong>Always:</strong></p>
+                <ul>
+                    <li><i class="fas fa-wheelchair"></i> Use semantic HTML</li>
+                    <li><i class="fas fa-image"></i> Add alt text to images</li>
+                    <li><i class="fas fa-sign"></i> Connect labels to inputs</li>
+                    <li><i class="fas fa-palette"></i> Use good color contrast</li>
+                    <li><i class="fas fa-keyboard"></i> Support keyboard navigation</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Ready for CSS?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-palette" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-paint-brush" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-layer-group" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERMISSION: MODULE 3 -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <p class="page-tag" style="display:inline-block">Module 3</p>
+            <h1 style="font-size: 100px;">CSS:<br><span>Styling & Layout</span></h1>
+            <p style="font-size: 32px;">Days 6-8: Making websites beautiful and responsive</p>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">From structure to style!</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-palette" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-paint-brush" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-layer-group" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 6 - SLIDE 1: HOW CSS WORKS -->
+    <div class="slide">
+        <i class="fas fa-palette big-icon"></i>
+        <h2 class="slide-header">Day 6: How CSS Works</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>CSS = Cascading Style Sheets</h4>
+                    <p>A language for describing how HTML elements should look. It controls color, size, spacing, and layout.</p>
+                </div>
+                <h3>The Three Ways to Use CSS</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> <strong>Inline:</strong> In HTML tags (avoid)</li>
+                    <li><i class="fas fa-check"></i> <strong>Internal:</strong> In &lt;style&gt; tag</li>
+                    <li><i class="fas fa-check"></i> <strong>External:</strong> Separate .css file (best)</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>CSS Syntax</h3>
+                <p style="background: #f5f5f5; padding: 15px; border-radius: 8px; font-family: 'JetBrains Mono'; font-size: 14px;">
+                    p { <br/>
+                    &nbsp;&nbsp;color: blue;<br/>
+                    &nbsp;&nbsp;font-size: 16px;<br/>
+                    }
+                </p>
+                <p style="margin-top: 15px;">Selector → Property: Value</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">How do you style elements?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-paint-brush" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-sliders-h" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 6 - SLIDE 2: SELECTORS & SPECIFICITY -->
+    <div class="slide">
+        <h2 class="slide-header">Day 6: Selectors & Specificity</h2>
+        <div class="content-grid">
+            <div>
+                <h3>CSS Selectors</h3>
+                <ul>
+                    <li><i class="fas fa-tag"></i> <code>p</code> Tag selector</li>
+                    <li><i class="fas fa-hashtag"></i> <code>#intro</code> ID selector</li>
+                    <li><i class="fas fa-circle"></i> <code>.highlight</code> Class selector</li>
+                    <li><i class="fas fa-expand"></i> <code>*</code> All elements</li>
+                    <li><i class="fas fa-plus"></i> <code>p + h1</code> Siblings</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Specificity (Weight)</h3>
+                <div class="structure-viz">
+                    <div class="viz-item" style="background: #ffcdd2;">ID - Highest (100)</div>
+                    <div class="viz-item" style="background: #fff9c4;">Class/Attribute (10)</div>
+                    <div class="viz-item" style="background: #c8e6c9;">Tag - Lowest (1)</div>
+                </div>
+                <p style="margin-top: 15px; font-size: 14px;">Higher specificity wins!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Which selector to use?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-tag" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-circle" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-check" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 6 - SLIDE 3: COLORS & TYPOGRAPHY -->
+    <div class="slide">
+        <h2 class="slide-header">Day 6: Colors & Typography</h2>
+        <div class="content-grid">
+            <div>
+                <h3>Colors</h3>
+                <ul>
+                    <li><i class="fas fa-palette"></i> <code>color: red;</code> Text color</li>
+                    <li><i class="fas fa-paint-bucket"></i> <code>background-color: blue;</code></li>
+                    <li><i class="fas fa-square"></i> <code>#FF5733</code> Hex values</li>
+                    <li><i class="fas fa-circle"></i> <code>rgb(255, 87, 51)</code></li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Typography</h3>
+                <ul>
+                    <li><i class="fas fa-font"></i> <code>font-family: Arial;</code></li>
+                    <li><i class="fas fa-text-height"></i> <code>font-size: 16px;</code></li>
+                    <li><i class="fas fa-bold"></i> <code>font-weight: bold;</code></li>
+                    <li><i class="fas fa-heading"></i> <code>line-height: 1.5;</code> Spacing</li>
+                    <li><i class="fas fa-align-center"></i> <code>text-align: center;</code></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">How do you choose colors and fonts?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-palette" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-font" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-eye" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 7 - SLIDE 1: BOX MODEL -->
+    <div class="slide">
+        <i class="fas fa-square big-icon"></i>
+        <h2 class="slide-header">Day 7: The Box Model</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>The Box Model</h4>
+                    <p>Every element is a rectangular box. CSS controls its size and spacing.</p>
+                </div>
+                <h3>Box Parts (Outside to Inside)</h3>
+                <ul>
+                    <li><i class="fas fa-expand-arrows-alt"></i> <strong>Margin:</strong> Space outside</li>
+                    <li><i class="fas fa-border-all"></i> <strong>Border:</strong> The edge</li>
+                    <li><i class="fas fa-compress"></i> <strong>Padding:</strong> Space inside</li>
+                    <li><i class="fas fa-cube"></i> <strong>Content:</strong> Text/images</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Box Model Visualization</h4>
+                <div style="background: #ffccbc; padding: 30px; text-align: center; border-radius: 8px;">
+                    Margin (red area)
+                    <div style="background: #ffb74d; padding: 20px; margin-top: 10px;">
+                        Border (orange area)
+                        <div style="background: #81c784; padding: 15px;">
+                            Padding (green area)
+                            <div style="background: #64b5f6; color: white; padding: 10px;">
+                                Content
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">When do you use margin vs padding?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-expand-arrows-alt" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-compress" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-th" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 7 - SLIDE 2: UNITS & SIZING -->
+    <div class="slide">
+        <h2 class="slide-header">Day 7: Units & Sizing</h2>
+        <div class="content-grid">
+            <div>
+                <h3>Common CSS Units</h3>
+                <ul>
+                    <li><i class="fas fa-ruler"></i> <code>px</code> Pixels (fixed)</li>
+                    <li><i class="fas fa-percentage"></i> <code>%</code> Percentage (relative)</li>
+                    <li><i class="fas fa-font"></i> <code>em</code> Based on font size</li>
+                    <li><i class="fas fa-desktop"></i> <code>rem</code> Based on root font size</li>
+                    <li><i class="fas fa-window-restore"></i> <code>vw, vh</code> Viewport width/height</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Width & Height</h3>
+                <p><code>width: 100%;</code> Fill parent</p>
+                <p><code>max-width: 1200px;</code> Maximum size</p>
+                <p><code>height: auto;</code> Automatic height</p>
+                <p style="margin-top: 15px; border-top: 1px solid #ddd; padding-top: 15px;"><strong>Tip:</strong> Use % and em for responsive designs!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Which unit should you use?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-ruler" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-percentage" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-check-circle" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 7 - SLIDE 3: SHORTHAND PROPERTIES -->
+    <div class="slide">
+        <h2 class="slide-header">Day 7: Shorthand Properties</h2>
+        <div class="content-grid">
+            <div>
+                <h3>Write Less, Do More</h3>
+                <p style="background: #f5f5f5; padding: 15px; border-radius: 8px; font-family: 'JetBrains Mono'; font-size: 13px; margin-bottom: 15px;">
+                    /* Long way */<br/>
+                    margin-top: 10px;<br/>
+                    margin-bottom: 10px;<br/>
+                    margin-left: 20px;<br/>
+                    margin-right: 20px;
+                </p>
+                <p style="background: #e8f5e9; padding: 15px; border-radius: 8px; font-family: 'JetBrains Mono'; font-size: 13px;">
+                    /* Shorthand */<br/>
+                    margin: 10px 20px;
+                </p>
+            </div>
+            <div class="card">
+                <h3>Common Shorthands</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> <code>padding: 10px 20px;</code></li>
+                    <li><i class="fas fa-check"></i> <code>border: 1px solid #ccc;</code></li>
+                    <li><i class="fas fa-check"></i> <code>background: #fff url();</code></li>
+                    <li><i class="fas fa-check"></i> <code>font: bold 16px Arial;</code></li>
+                </ul>
+                <p style="margin-top: 15px; font-size: 14px; color: #666;">Order: top right bottom left</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">Ready for layout?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-layer-group" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-th-large" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-columns" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 8 - SLIDE 1: FLEXBOX -->
+    <div class="slide">
+        <i class="fas fa-th-large big-icon"></i>
+        <h2 class="slide-header">Day 8: Flexbox Layout</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>Flexbox</h4>
+                    <p>A modern layout system for arranging elements in rows or columns with powerful alignment.</p>
+                </div>
+                <h3>Key Concepts</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> <code>display: flex;</code> Activate flexbox</li>
+                    <li><i class="fas fa-arrows-alt-h"></i> Main axis (usually horizontal)</li>
+                    <li><i class="fas fa-arrows-alt-v"></i> Cross axis (usually vertical)</li>
+                    <li><i class="fas fa-align-center"></i> Perfect for centering!</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Common Properties</h3>
+                <ul>
+                    <li><i class="fas fa-code"></i> <code>justify-content:</code> Align main axis</li>
+                    <li><i class="fas fa-code"></i> <code>align-items:</code> Align cross axis</li>
+                    <li><i class="fas fa-code"></i> <code>flex-wrap:</code> Wrap items</li>
+                    <li><i class="fas fa-code"></i> <code>gap:</code> Space between items</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">How does Flexbox work?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-arrows-alt-h" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-align-center" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-check-circle" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 8 - SLIDE 2: RESPONSIVE DESIGN -->
+    <div class="slide">
+        <h2 class="slide-header">Day 8: Responsive Design</h2>
+        <div class="content-grid">
+            <div>
+                <div class="definition-box">
+                    <h4>Responsive Design</h4>
+                    <p>Websites that look good on all devices: mobile, tablet, and desktop.</p>
+                </div>
+                <h3>Mobile-First Strategy</h3>
+                <ul>
+                    <li><i class="fas fa-mobile"></i> Design for mobile first</li>
+                    <li><i class="fas fa-tablet"></i> Add complexity for larger screens</li>
+                    <li><i class="fas fa-desktop"></i> Progressively enhance</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Media Queries</h3>
+                <p style="background: #f5f5f5; padding: 15px; border-radius: 8px; font-family: 'JetBrains Mono'; font-size: 13px;">
+                    @media (min-width: 768px) {<br/>
+                    &nbsp;&nbsp;.container {<br/>
+                    &nbsp;&nbsp;&nbsp;&nbsp;width: 80%;<br/>
+                    &nbsp;&nbsp;}<br/>
+                    }
+                </p>
+                <p style="margin-top: 15px; font-size: 14px;">Apply CSS based on screen size!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">How do you make sites responsive?</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-mobile-alt" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-tablet-alt" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-desktop" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 8 - SLIDE 3: ANIMATIONS & SUMMARY -->
+    <div class="slide">
+        <h2 class="slide-header">Day 8: Transitions & Final Wrap-up</h2>
+        <div class="content-grid">
+            <div>
+                <h3>Smooth Transitions</h3>
+                <p style="background: #f5f5f5; padding: 15px; border-radius: 8px; font-family: 'JetBrains Mono'; font-size: 13px;">
+                    button:hover {<br/>
+                    &nbsp;&nbsp;transition: 0.3s;<br/>
+                    &nbsp;&nbsp;background-color: blue;<br/>
+                    }
+                </p>
+                <p style="margin-top: 15px;">Smooth changes on interactions!</p>
+            </div>
+            <div class="card">
+                <h3>Your Journey</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> HTML foundations ✓</li>
+                    <li><i class="fas fa-check-circle"></i> Semantic structure ✓</li>
+                    <li><i class="fas fa-check-circle"></i> CSS styling ✓</li>
+                    <li><i class="fas fa-check-circle"></i> Responsive layouts ✓</li>
+                    <li><i class="fas fa-rocket"></i> Next: JavaScript!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINAL Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">You've completed the fundamentals!</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-palette" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-rocket" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINAL Q&A SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h2 style="font-size: 80px; color: var(--primary);">Questions & Answers</h2>
+            <p style="font-size: 24px; margin-top: 20px;">You've completed the fundamentals!</p>
+            <div style="margin-top: 100px; display: flex; justify-content: center; gap: 60px;">
+                <i class="fas fa-code" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-palette" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+                <i class="fas fa-rocket" style="font-size: 40px; color: var(--primary); opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINAL CLOSING SLIDE -->
+    <div class="slide">
+        <div style="margin-top: auto; margin-bottom: auto; text-align: center; width: 100%;">
+            <h1 style="font-size: 72px; margin-bottom: 40px;">Keep Building! <i class="fas fa-rocket" style="color: var(--primary);"></i></h1>
+            <p style="font-size: 28px; color: var(--text-muted); margin-bottom: 60px;">HTML, CSS, and web fundamentals give you the power to create anything.</p>
+            <div style="background: var(--primary-light); padding: 40px; border-radius: 16px; max-width: 600px; margin: 0 auto;">
+                <p style="font-size: 20px; font-weight: 600; color: var(--primary); margin-bottom: 20px;">Next Steps:</p>
+                <ul style="text-align: left; font-size: 18px; list-style: none; padding: 0;">
+                    <li style="margin-bottom: 15px;"><i class="fas fa-check-circle" style="color: var(--primary); margin-right: 10px;"></i> Practice by building real projects</li>
+                    <li style="margin-bottom: 15px;"><i class="fas fa-check-circle" style="color: var(--primary); margin-right: 10px;"></i> Explore more advanced topics</li>
+                    <li style="margin-bottom: 15px;"><i class="fas fa-check-circle" style="color: var(--primary); margin-right: 10px;"></i> Join the web developer community</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--primary); margin-right: 10px;"></i> Never stop learning</li>
+                </ul>
+            </div>
+            <p style="margin-top: 60px; font-size: 24px; font-weight: 700; color: var(--primary);">You're ready to build!</p>
+        </div>
+        <div class="slide-footer">
+            <span>© 2026 - The Women Techsters initiative</span>
+            <span>End of Bootcamp</span>
+        </div>
+    </div>
+</body>
+</html>
