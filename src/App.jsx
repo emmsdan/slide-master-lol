@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import ReactDOM from 'react-dom/client'
 import { Download, Palette, Save } from 'lucide-react'
 import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
@@ -88,6 +89,7 @@ export default function App() {
       content: [],
       layout: 'single',
       backgroundColor: '#ffffff',
+      watermark: '',
       tags: [],
     }
     setSlides([...slides, newSlide])
@@ -126,38 +128,36 @@ export default function App() {
         format: 'a4'
       })
 
+      if (document.fonts?.ready) {
+        await document.fonts.ready
+      }
+
       for (let i = 0; i < slides.length; i++) {
         const slideContainer = document.createElement('div')
-        slideContainer.className = 'fixed left-0 top-0 w-screen h-screen bg-white p-12'
+        slideContainer.style.position = 'fixed'
+        slideContainer.style.left = '0'
+        slideContainer.style.top = '0'
+        slideContainer.style.width = '1280px'
+        slideContainer.style.height = '720px'
         slideContainer.style.zIndex = '-9999'
-        slideContainer.style.width = '297mm'
-        slideContainer.style.height = '210mm'
+        slideContainer.style.overflow = 'hidden'
         
-        const slide = slides[i]
-        let content = `<div style="font-family: Arial, sans-serif; padding: 40px; height: 100%;">`
-        
-        if (slide.title) {
-          content += `<h1 style="font-size: 32px; font-weight: bold; color: ${themeColor}; margin: 0 0 20px 0;">${slide.title}</h1>`
-        }
-        if (slide.subtitle) {
-          content += `<h2 style="font-size: 24px; color: #666; margin: 0 0 20px 0;">${slide.subtitle}</h2>`
-        }
-        if (slide.description) {
-          content += `<p style="font-size: 16px; color: #666; margin: 0 0 20px 0;">${slide.description}</p>`
-        }
-        if (slide.contentText) {
-          content += `<div style="font-size: 14px; color: #666; white-space: pre-wrap;">${slide.contentText}</div>`
-        }
-        
-        content += '</div>'\n        slideContainer.innerHTML = content
         document.body.appendChild(slideContainer)
+
+        const root = ReactDOM.createRoot(slideContainer)
+        root.render(<SlidePreview slide={slides[i]} />)
+
+        // Wait for React to render
+        await new Promise(resolve => setTimeout(resolve, 500))
 
         const canvas = await html2canvas(slideContainer, {
           scale: 2,
           useCORS: true,
-          allowTaint: true
+          allowTaint: true,
+          backgroundColor: '#ffffff'
         })
 
+        root.unmount()
         document.body.removeChild(slideContainer)
 
         if (i > 0) {
@@ -165,7 +165,22 @@ export default function App() {
         }
 
         const imgData = canvas.toDataURL('image/png')
-        pdf.addImage(imgData, 'PNG', 0, 0, 297, 210)
+        const pageWidth = pdf.internal.pageSize.getWidth()
+        const pageHeight = pdf.internal.pageSize.getHeight()
+        const imageAspectRatio = canvas.width / canvas.height
+
+        let renderWidth = pageWidth
+        let renderHeight = renderWidth / imageAspectRatio
+
+        if (renderHeight > pageHeight) {
+          renderHeight = pageHeight
+          renderWidth = renderHeight * imageAspectRatio
+        }
+
+        const x = (pageWidth - renderWidth) / 2
+        const y = (pageHeight - renderHeight) / 2
+
+        pdf.addImage(imgData, 'PNG', x, y, renderWidth, renderHeight)
       }
 
       pdf.save(`presentation-${new Date().getTime()}.pdf`)

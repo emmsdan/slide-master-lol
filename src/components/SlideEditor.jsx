@@ -157,6 +157,22 @@ export default function SlideEditor({ slide, slideNumber, totalSlides, onChange 
         />
       </div>
 
+      {/* Watermark */}
+      <div className="mb-4">
+        <label htmlFor="watermark" className="block text-sm font-medium text-gray-700 mb-1">
+          Watermark
+        </label>
+        <input
+          type="text"
+          id="watermark"
+          name="watermark"
+          value={slide.watermark || ''}
+          onChange={handleChange}
+          className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+          placeholder="Enter watermark text"
+        />
+      </div>
+
       {/* Description (for title slides) */}
       {slide.layout === 'title' && (
         <>

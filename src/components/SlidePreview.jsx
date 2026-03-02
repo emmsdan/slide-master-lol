@@ -107,6 +107,13 @@ export default function SlidePreview({ slide }) {
         ◆
       </div>
 
+      {/* Watermark */}
+      {slide.watermark && (
+        <div className="absolute bottom-3 right-4 text-xs font-semibold text-gray-400/70 pointer-events-none uppercase tracking-wider z-20">
+          {slide.watermark}
+        </div>
+      )}
+
       {/* Content */}
       <div className="relative z-10 flex-grow flex flex-col">
         {renderContent()}
